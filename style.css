@@ -1,0 +1,227 @@
+/* Simple CSS design for the hotel booking interface project */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #faf3ec;
+  color: #222;
+}
+
+header {
+  background-color: #b3541e;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+header p {
+  margin: 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 0 15px;
+}
+
+.card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+  margin-top: 0;
+  color: #b3541e;
+}
+
+label {
+  display: block;
+  margin: 12px 0 5px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #bbb;
+  border-radius: 5px;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+button {
+  background-color: #b3541e;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 16px;
+  margin: 12px 8px 0 0;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+#demoBtn {
+  background-color: #1e7a4c;
+}
+
+#resetBtn {
+  background-color: #c0392b;
+}
+
+.edit-btn {
+  background-color: #e08a00;
+  padding: 6px 10px;
+  margin: 2px;
+  font-size: 13px;
+}
+
+.delete-btn {
+  background-color: #c0392b;
+  padding: 6px 10px;
+  margin: 2px;
+  font-size: 13px;
+}
+
+#message {
+  font-weight: bold;
+  color: #b3541e;
+}
+
+#priceInfo {
+  font-weight: bold;
+  font-size: 17px;
+  color: #1e7a4c;
+}
+
+/* Room cards */
+.rooms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.rooms-grid p {
+  grid-column: 1 / -1;
+}
+
+.room-card {
+  border: 1px solid #e5d5c5;
+  border-radius: 8px;
+  padding: 15px;
+  background-color: #fffaf5;
+}
+
+.room-card h3 {
+  margin: 0 0 6px;
+  color: #b3541e;
+}
+
+.room-card p {
+  margin: 4px 0;
+}
+
+.room-card .price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #1e7a4c;
+}
+
+.room-card button {
+  width: 100%;
+  margin-right: 0;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.summary-card {
+  background-color: #f7e8da;
+  border-radius: 8px;
+  text-align: center;
+  padding: 15px 5px;
+}
+
+.summary-card h3 {
+  margin: 0;
+  font-size: 24px;
+  color: #b3541e;
+}
+
+.summary-card p {
+  margin: 5px 0 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #b3541e;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #fdf6ef;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #555;
+}
+
+/* Mobile design */
+@media (max-width: 700px) {
+  header h1 {
+    font-size: 21px;
+  }
+
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .edit-btn, .delete-btn {
+    width: auto;
+  }
+}
