@@ -8,126 +8,137 @@
 </head>
 <body>
 
-  <!-- Project header -->
-  <header>
-    <h1>Hotel Booking Interface</h1>
-    <p>Book hotel rooms easily with online booking</p>
-  </header>
+  <!-- Main project page -->
+  <div id="appPage">
+    <header>
+      <h1>🏨 Hotel Booking Interface</h1>
+      <p>Book hotel rooms easily with online booking</p>
+    </header>
 
-  <main class="container">
+    <main class="container">
 
-    <!-- Hotel rooms -->
-    <section class="card">
-      <h2>Available Hotels</h2>
+      <!-- Hotel rooms -->
+      <section class="card">
+        <h2>Available Hotels</h2>
 
-      <input type="text" id="hotelSearch" placeholder="Search hotel name or city">
-      <select id="roomFilter">
-        <option value="All">All Room Types</option>
-        <option value="Single">Single</option>
-        <option value="Double">Double</option>
-        <option value="Deluxe">Deluxe</option>
-        <option value="Suite">Suite</option>
-      </select>
-      <select id="priceSort">
-        <option value="none">Sort by Price</option>
-        <option value="low">Price: Low to High</option>
-        <option value="high">Price: High to Low</option>
-      </select>
+        <input type="text" id="hotelSearch" placeholder="🔍 Search hotel name or city">
+        <select id="roomFilter">
+          <option value="All">All Room Types</option>
+          <option value="Single">Single</option>
+          <option value="Double">Double</option>
+          <option value="Deluxe">Deluxe</option>
+          <option value="Suite">Suite</option>
+        </select>
+        <select id="priceSort">
+          <option value="none">Sort by Price</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+        </select>
 
-      <!-- Room cards will come here -->
-      <div id="roomsArea" class="rooms-grid">
-        <p>Hotel rooms will appear here.</p>
-      </div>
-    </section>
-
-    <!-- Booking form -->
-    <section class="card">
-      <h2>Book a Room</h2>
-
-      <form id="bookingForm">
-        <label for="selectedHotel">Selected Hotel</label>
-        <input type="text" id="selectedHotel" placeholder="Select a room from above" readonly>
-
-        <label for="guestName">Guest Name</label>
-        <input type="text" id="guestName" placeholder="Enter guest name">
-
-        <label for="guestPhone">Phone Number</label>
-        <input type="tel" id="guestPhone" placeholder="Enter phone number">
-
-        <label for="checkIn">Check-in Date</label>
-        <input type="date" id="checkIn">
-
-        <label for="checkOut">Check-out Date</label>
-        <input type="date" id="checkOut">
-
-        <label for="guestCount">Number of Guests</label>
-        <input type="number" id="guestCount" placeholder="Example: 2" min="1">
-
-        <p id="priceInfo">Total amount will appear here.</p>
-
-        <button type="submit" id="bookBtn">Confirm Booking</button>
-        <button type="button" id="demoBtn">Demo Data</button>
-        <button type="button" id="resetBtn">Reset Data</button>
-      </form>
-
-      <p id="message"></p>
-    </section>
-
-    <!-- Summary -->
-    <section class="card">
-      <h2>Summary</h2>
-      <div class="summary-grid">
-        <div class="summary-card">
-          <h3 id="totalBookings">0</h3>
-          <p>Total Bookings</p>
+        <div class="filter-chips">
+          <button type="button" class="chip" onclick="quickFilter('All')">All</button>
+          <button type="button" class="chip" onclick="quickFilter('Single')">Single</button>
+          <button type="button" class="chip" onclick="quickFilter('Double')">Double</button>
+          <button type="button" class="chip" onclick="quickFilter('Deluxe')">Deluxe</button>
+          <button type="button" class="chip" onclick="quickFilter('Suite')">Suite</button>
         </div>
-        <div class="summary-card">
-          <h3 id="totalAmount">Rs. 0</h3>
-          <p>Total Amount</p>
+
+        <div id="roomsArea" class="rooms-grid"></div>
+      </section>
+
+      <!-- Booking form -->
+      <section class="card" id="bookingSection">
+        <h2>Book a Room</h2>
+
+        <form id="bookingForm">
+          <label for="selectedHotel">Selected Hotel</label>
+          <input type="text" id="selectedHotel" placeholder="Select a room from above" readonly>
+
+          <label for="guestName">Guest Name</label>
+          <input type="text" id="guestName" placeholder="Enter guest name">
+
+          <label for="guestPhone">Phone Number</label>
+          <input type="tel" id="guestPhone" placeholder="Enter phone number">
+
+          <label for="checkIn">Check-in Date</label>
+          <input type="date" id="checkIn">
+
+          <label for="checkOut">Check-out Date</label>
+          <input type="date" id="checkOut">
+
+          <label for="guestCount">Number of Guests</label>
+          <input type="number" id="guestCount" placeholder="Example: 2" min="1" max="10">
+
+          <p id="priceInfo">Total amount will appear here.</p>
+
+          <button type="submit" id="bookBtn">Confirm Booking</button>
+          <button type="button" id="demoBtn">Demo Data</button>
+          <button type="button" id="resetBtn">Reset Data</button>
+        </form>
+
+        <p id="message"></p>
+      </section>
+
+      <!-- Summary -->
+      <section class="card">
+        <h2>Summary</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h3 id="totalBookings">0</h3>
+            <p>Total Bookings</p>
+          </div>
+          <div class="summary-card">
+            <h3 id="totalAmount">Rs. 0</h3>
+            <p>Total Amount</p>
+          </div>
+          <div class="summary-card">
+            <h3 id="totalNights">0</h3>
+            <p>Total Nights Booked</p>
+          </div>
         </div>
-        <div class="summary-card">
-          <h3 id="totalNights">0</h3>
-          <p>Total Nights Booked</p>
+      </section>
+
+      <!-- My bookings -->
+      <section class="card">
+        <h2>My Bookings</h2>
+
+        <input type="text" id="bookingSearch" placeholder="🔍 Search guest name or hotel name">
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Guest</th>
+                <th>Hotel</th>
+                <th>Room Type</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Guests</th>
+                <th>Nights</th>
+                <th>Total Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingTableBody"></tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- My bookings -->
-    <section class="card">
-      <h2>My Bookings</h2>
+    </main>
 
-      <input type="text" id="bookingSearch" placeholder="Search guest name or hotel name">
+    <footer>
+      <p>NITHISH P | 25BCS037 | II BCS.CS 'A' | KG College of Arts and Science</p>
+    </footer>
+  </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Guest</th>
-              <th>Hotel</th>
-              <th>Room Type</th>
-              <th>Check-in</th>
-              <th>Check-out</th>
-              <th>Guests</th>
-              <th>Nights</th>
-              <th>Total Amount</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="bookingTableBody">
-            <tr>
-              <td colspan="9">No bookings yet. Book a room or click Demo Data.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Project footer -->
-  <footer>
-    <p>NITHISH P | 25BCS037 | II BCS.CS 'A' | KG College of Arts and Science</p>
-  </footer>
+  <!-- Success popup -->
+  <div id="popup" class="popup hidden">
+    <div class="popup-card">
+      <h2>✅ Booking Confirmed!</h2>
+      <p id="popupText"></p>
+      <button type="button" id="popupCloseBtn">OK</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

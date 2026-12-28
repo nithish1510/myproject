@@ -1,4 +1,4 @@
-/* Simple CSS design for the hotel booking interface project */
+/* Simple interactive CSS design for the hotel booking interface project */
 
 * {
   box-sizing: border-box;
@@ -11,8 +11,13 @@ body {
   color: #222;
 }
 
+.hidden {
+  display: none;
+}
+
+/* Main page */
 header {
-  background-color: #b3541e;
+  background: linear-gradient(135deg, #b3541e, #e08a00);
   color: white;
   text-align: center;
   padding: 25px 15px;
@@ -24,7 +29,7 @@ header h1 {
 }
 
 header p {
-  margin: 0;
+  margin: 4px 0;
 }
 
 .container {
@@ -35,7 +40,7 @@ header p {
 
 .card {
   background-color: white;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 20px;
   margin-bottom: 20px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
@@ -56,24 +61,31 @@ input, select {
   width: 100%;
   padding: 10px;
   border: 1px solid #bbb;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 15px;
   margin-bottom: 10px;
+}
+
+input:focus, select:focus {
+  outline: 2px solid #e08a00;
+  border-color: #e08a00;
 }
 
 button {
   background-color: #b3541e;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   padding: 10px 16px;
   margin: 12px 8px 0 0;
   font-size: 15px;
   cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
 }
 
 button:hover {
-  opacity: 0.9;
+  opacity: 0.92;
+  transform: translateY(-2px);
 }
 
 #demoBtn {
@@ -101,12 +113,36 @@ button:hover {
 #message {
   font-weight: bold;
   color: #b3541e;
+  min-height: 20px;
 }
 
 #priceInfo {
   font-weight: bold;
   font-size: 17px;
   color: #1e7a4c;
+  background-color: #eaf6ef;
+  border-radius: 6px;
+  padding: 10px;
+}
+
+/* Quick filter chips */
+.filter-chips {
+  margin: 5px 0 5px;
+}
+
+.chip {
+  background-color: #f7e8da;
+  color: #b3541e;
+  border: 1px solid #e0b98f;
+  border-radius: 20px;
+  padding: 7px 16px;
+  margin: 4px 4px 0 0;
+  font-size: 14px;
+}
+
+.chip:hover, .chip.active {
+  background-color: #b3541e;
+  color: white;
 }
 
 /* Room cards */
@@ -123,9 +159,29 @@ button:hover {
 
 .room-card {
   border: 1px solid #e5d5c5;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 15px;
   background-color: #fffaf5;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.room-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.room-card.selected {
+  border: 2px solid #1e7a4c;
+  background-color: #eaf6ef;
+}
+
+.room-icon {
+  font-size: 38px;
+  text-align: center;
+  background-color: #f7e8da;
+  border-radius: 8px;
+  padding: 14px 0;
+  margin-bottom: 10px;
 }
 
 .room-card h3 {
@@ -156,9 +212,14 @@ button:hover {
 
 .summary-card {
   background-color: #f7e8da;
-  border-radius: 8px;
+  border-radius: 10px;
   text-align: center;
   padding: 15px 5px;
+  transition: transform 0.2s;
+}
+
+.summary-card:hover {
+  transform: scale(1.04);
 }
 
 .summary-card h3 {
@@ -196,10 +257,46 @@ tr:nth-child(even) {
   background-color: #fdf6ef;
 }
 
+tbody tr:hover {
+  background-color: #f7e8da;
+}
+
 footer {
   text-align: center;
   padding: 15px;
   color: #555;
+}
+
+/* Success popup */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.popup.hidden {
+  display: none;
+}
+
+.popup-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+}
+
+.popup-card h2 {
+  color: #1e7a4c;
+  margin-top: 0;
 }
 
 /* Mobile design */
@@ -221,7 +318,7 @@ footer {
     margin-right: 0;
   }
 
-  .edit-btn, .delete-btn {
+  .chip, .edit-btn, .delete-btn {
     width: auto;
   }
 }
