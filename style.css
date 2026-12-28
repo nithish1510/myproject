@@ -7,7 +7,7 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background-color: #faf3ec;
+  background-color: #eef4f7;
   color: #222;
 }
 
@@ -17,10 +17,85 @@ body {
 
 /* Main page */
 header {
-  background: linear-gradient(135deg, #b3541e, #e08a00);
+  background: linear-gradient(135deg, #0b2a3c, #0f4c5c 55%, #2a9d8f);
   color: white;
-  text-align: center;
-  padding: 25px 15px;
+  padding: 20px 15px;
+}
+
+.top-bar {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  text-align: left;
+}
+
+.student-name {
+  font-size: 13px;
+  letter-spacing: 1px;
+  opacity: 0.85;
+  margin: 0;
+}
+
+.top-search {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+  max-width: 520px;
+}
+
+.top-search select, .top-search input {
+  margin-bottom: 0;
+  border: none;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  margin-bottom: 10px;
+}
+
+.head-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.head-controls select {
+  width: auto;
+  margin-bottom: 10px;
+}
+
+.room-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.type-badge {
+  display: inline-block;
+  background-color: #dff0ec;
+  color: #0f4c5c;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 12px;
+  padding: 3px 10px;
+  margin-bottom: 6px;
 }
 
 header h1 {
@@ -48,7 +123,7 @@ header p {
 
 .card h2 {
   margin-top: 0;
-  color: #b3541e;
+  color: #0f4c5c;
 }
 
 label {
@@ -67,12 +142,12 @@ input, select {
 }
 
 input:focus, select:focus {
-  outline: 2px solid #e08a00;
-  border-color: #e08a00;
+  outline: 2px solid #2a9d8f;
+  border-color: #2a9d8f;
 }
 
 button {
-  background-color: #b3541e;
+  background-color: #0f4c5c;
   color: white;
   border: none;
   border-radius: 6px;
@@ -97,7 +172,7 @@ button:hover {
 }
 
 .edit-btn {
-  background-color: #e08a00;
+  background-color: #2a9d8f;
   padding: 6px 10px;
   margin: 2px;
   font-size: 13px;
@@ -112,7 +187,7 @@ button:hover {
 
 #message {
   font-weight: bold;
-  color: #b3541e;
+  color: #0f4c5c;
   min-height: 20px;
 }
 
@@ -131,9 +206,9 @@ button:hover {
 }
 
 .chip {
-  background-color: #f7e8da;
-  color: #b3541e;
-  border: 1px solid #e0b98f;
+  background-color: #dff0ec;
+  color: #0f4c5c;
+  border: 1px solid #9fc6c0;
   border-radius: 20px;
   padding: 7px 16px;
   margin: 4px 4px 0 0;
@@ -141,7 +216,7 @@ button:hover {
 }
 
 .chip:hover, .chip.active {
-  background-color: #b3541e;
+  background-color: #0f4c5c;
   color: white;
 }
 
@@ -158,10 +233,10 @@ button:hover {
 }
 
 .room-card {
-  border: 1px solid #e5d5c5;
+  border: 1px solid #c8dde3;
   border-radius: 10px;
   padding: 15px;
-  background-color: #fffaf5;
+  background-color: #f7fbfc;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
@@ -178,7 +253,7 @@ button:hover {
 .room-icon {
   font-size: 38px;
   text-align: center;
-  background-color: #f7e8da;
+  background-color: #dff0ec;
   border-radius: 8px;
   padding: 14px 0;
   margin-bottom: 10px;
@@ -186,7 +261,7 @@ button:hover {
 
 .room-card h3 {
   margin: 0 0 6px;
-  color: #b3541e;
+  color: #0f4c5c;
 }
 
 .room-card p {
@@ -211,7 +286,7 @@ button:hover {
 }
 
 .summary-card {
-  background-color: #f7e8da;
+  background-color: #dff0ec;
   border-radius: 10px;
   text-align: center;
   padding: 15px 5px;
@@ -225,7 +300,7 @@ button:hover {
 .summary-card h3 {
   margin: 0;
   font-size: 24px;
-  color: #b3541e;
+  color: #0f4c5c;
 }
 
 .summary-card p {
@@ -249,16 +324,16 @@ th, td {
 }
 
 th {
-  background-color: #b3541e;
+  background-color: #0f4c5c;
   color: white;
 }
 
 tr:nth-child(even) {
-  background-color: #fdf6ef;
+  background-color: #f2f8f9;
 }
 
 tbody tr:hover {
-  background-color: #f7e8da;
+  background-color: #dff0ec;
 }
 
 footer {
@@ -301,6 +376,16 @@ footer {
 
 /* Mobile design */
 @media (max-width: 700px) {
+  .top-bar, .top-search, .section-head, .head-controls {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 100%;
+  }
+
+  .head-controls select {
+    width: 100%;
+  }
+
   header h1 {
     font-size: 21px;
   }
@@ -320,5 +405,345 @@ footer {
 
   .chip, .edit-btn, .delete-btn {
     width: auto;
+  }
+
+}
+
+/* Hero banner */
+.hero {
+  position: relative;
+  max-width: 1000px;
+  margin: 20px auto 0;
+  padding: 0 15px;
+}
+
+.hero img {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+  display: block;
+}
+
+.hero-text {
+  position: absolute;
+  left: 35px;
+  bottom: 25px;
+  color: white;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.hero-text h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.hero-text p {
+  margin: 5px 0 0;
+}
+
+.room-card .offer {
+  color: #c0392b;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.wish-btn {
+  background-color: white;
+  color: #c0392b;
+  border: 1px solid #c0392b;
+  margin-top: 8px;
+}
+
+/* Payment page */
+.payment-card {
+  text-align: left;
+  max-width: 420px;
+}
+
+.payment-card h2 {
+  text-align: center;
+  color: #0f4c5c;
+}
+
+.payment-card label {
+  font-weight: normal;
+}
+
+.payment-card input[type="radio"] {
+  width: auto;
+  margin-right: 8px;
+}
+
+#paymentSummary {
+  background-color: #dff0ec;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+#paymentMessage {
+  color: #c0392b;
+  font-weight: bold;
+  min-height: 20px;
+}
+
+#payCancelBtn {
+  background-color: #c0392b;
+}
+
+/* Dark mode */
+body.dark {
+  background-color: #12181d;
+  color: #eee;
+}
+
+body.dark .card, body.dark .popup-card {
+  background-color: #1e262e;
+  color: #eee;
+}
+
+body.dark .room-card, body.dark .summary-card, body.dark .review-card {
+  background-color: #26313b;
+  border-color: #3a4753;
+}
+
+body.dark input, body.dark select {
+  background-color: #26313b;
+  color: #eee;
+  border-color: #3a4753;
+}
+
+body.dark th {
+  background-color: #0f4c5c;
+}
+
+body.dark tr:nth-child(even), body.dark tbody tr:hover {
+  background-color: #26313b;
+}
+
+#darkBtn {
+  margin: 0;
+  padding: 10px 14px;
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Theme colours */
+.theme-dots {
+  margin-top: 8px;
+}
+
+.dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid white;
+  padding: 0;
+  margin: 0 6px 0 0;
+}
+
+.dot.teal { background-color: #2a9d8f; }
+.dot.purple { background-color: #7b3fa0; }
+.dot.orange { background-color: #e08a00; }
+
+body.theme-purple header { background: linear-gradient(135deg, #2d1b4e, #7b3fa0); }
+body.theme-purple .card h2, body.theme-purple .room-card h3 { color: #7b3fa0; }
+body.theme-purple button { background-color: #7b3fa0; }
+
+body.theme-orange header { background: linear-gradient(135deg, #7a2e0e, #e08a00); }
+body.theme-orange .card h2, body.theme-orange .room-card h3 { color: #b3541e; }
+body.theme-orange button { background-color: #b3541e; }
+
+/* Price slider */
+.price-slider {
+  margin: 10px 0;
+}
+
+.price-slider input {
+  padding: 0;
+}
+
+/* Reviews */
+.review-card {
+  border: 1px solid #c8dde3;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  background-color: #f7fbfc;
+}
+
+.review-card p {
+  margin: 6px 0 0;
+}
+
+#reviewMessage {
+  font-weight: bold;
+  color: #1e7a4c;
+}
+
+/* Gallery */
+.gallery-card {
+  max-width: 560px;
+}
+
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+.room-img {
+  cursor: pointer;
+}
+
+/* Modern glass style */
+body {
+  background: linear-gradient(135deg, #a8e6e0 0%, #d6f0e8 35%, #fde8d7 70%, #f9d5e5 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+header {
+  background: rgba(11, 42, 60, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(15, 76, 92, 0.18);
+}
+
+.room-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(15, 76, 92, 0.15);
+}
+
+.room-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 36px rgba(15, 76, 92, 0.28);
+}
+
+.room-card.selected {
+  background: rgba(220, 245, 230, 0.8);
+}
+
+.summary-card, .review-card {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 16px;
+}
+
+input, select {
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+}
+
+button {
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(15, 76, 92, 0.3);
+}
+
+.chip {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero img {
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(15, 76, 92, 0.3);
+}
+
+.popup-card {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+}
+
+table {
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+body.dark {
+  background: linear-gradient(135deg, #0b1620 0%, #12303c 50%, #1d2b3a 100%);
+  background-attachment: fixed;
+}
+
+body.dark .card, body.dark .room-card,
+body.dark .summary-card, body.dark .review-card {
+  background: rgba(30, 42, 54, 0.6);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+body.dark .popup-card {
+  background: rgba(30, 42, 54, 0.88);
+}
+
+body.dark input, body.dark select {
+  background: rgba(38, 52, 66, 0.8);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Full picture fix for laptop */
+.container, .top-bar, .hero {
+  max-width: 1200px;
+}
+
+.hero img {
+  aspect-ratio: auto;
+  height: auto;
+  max-height: 480px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.room-img {
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+.gallery-card {
+  max-width: 760px;
+}
+
+.gallery-card img {
+  aspect-ratio: 3 / 2;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 700px) {
+  .hero img {
+    max-height: 260px;
   }
 }

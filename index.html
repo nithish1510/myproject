@@ -7,34 +7,63 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Main project page -->
   <div id="appPage">
     <header>
-      <h1>🏨 Hotel Booking Interface</h1>
-      <p>Book hotel rooms easily with online booking</p>
+      <div class="top-bar">
+        <div class="brand">
+          <h1>StayNest</h1>
+          <p>Hotel Booking Interface - Book your perfect stay</p>
+          <div class="theme-dots">
+            <button type="button" class="dot teal" onclick="setTheme('teal')"></button>
+            <button type="button" class="dot purple" onclick="setTheme('purple')"></button>
+            <button type="button" class="dot orange" onclick="setTheme('orange')"></button>
+          </div>
+        </div>
+        <div class="top-search">
+          <select id="locationSelect">
+            <option value="All">📍 All Locations</option>
+            <option value="Coimbatore">Coimbatore</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Ooty">Ooty</option>
+            <option value="Madurai">Madurai</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Kochi">Kochi</option>
+          </select>
+          <input type="text" id="hotelSearch" placeholder="🔍 Search hotel name">
+          <button type="button" id="darkBtn">🌙</button>
+        </div>
+      </div>
     </header>
 
+    <section class="hero">
+      <img src="images/hotel3.jpg" alt="Hotel">
+      <div class="hero-text">
+        <h2>Find Your Perfect Stay ✨</h2>
+        <p>Best hotels at best prices - Coimbatore, Chennai, Ooty, Madurai, Bangalore, Hyderabad, Kochi</p>
+      </div>
+    </section>
+
     <main class="container">
-
-      <!-- Hotel rooms -->
       <section class="card">
-        <h2>Available Hotels</h2>
-
-        <input type="text" id="hotelSearch" placeholder="🔍 Search hotel name or city">
-        <select id="roomFilter">
-          <option value="All">All Room Types</option>
-          <option value="Single">Single</option>
-          <option value="Double">Double</option>
-          <option value="Deluxe">Deluxe</option>
-          <option value="Suite">Suite</option>
-        </select>
-        <select id="priceSort">
-          <option value="none">Sort by Price</option>
-          <option value="low">Price: Low to High</option>
-          <option value="high">Price: High to Low</option>
-        </select>
-
+        <div class="section-head">
+          <h2>Available Hotels</h2>
+          <div class="head-controls">
+            <select id="roomFilter">
+              <option value="All">All Room Types</option>
+              <option value="Single">Single</option>
+              <option value="Double">Double</option>
+              <option value="Deluxe">Deluxe</option>
+              <option value="Suite">Suite</option>
+            </select>
+            <select id="priceSort">
+              <option value="none">Sort by Price</option>
+              <option value="low">Price: Low to High</option>
+              <option value="high">Price: High to Low</option>
+              <option value="rating">Rating: High to Low</option>
+            </select>
+          </div>
+        </div>
         <div class="filter-chips">
           <button type="button" class="chip" onclick="quickFilter('All')">All</button>
           <button type="button" class="chip" onclick="quickFilter('Single')">Single</button>
@@ -42,104 +71,122 @@
           <button type="button" class="chip" onclick="quickFilter('Deluxe')">Deluxe</button>
           <button type="button" class="chip" onclick="quickFilter('Suite')">Suite</button>
         </div>
-
+        <div class="price-slider">
+          <label for="priceRange">Max Price: <span id="priceValue">Rs. 8000</span></label>
+          <input type="range" id="priceRange" min="1000" max="8000" step="500" value="8000">
+        </div>
         <div id="roomsArea" class="rooms-grid"></div>
       </section>
 
-      <!-- Booking form -->
       <section class="card" id="bookingSection">
         <h2>Book a Room</h2>
-
         <form id="bookingForm">
           <label for="selectedHotel">Selected Hotel</label>
           <input type="text" id="selectedHotel" placeholder="Select a room from above" readonly>
-
           <label for="guestName">Guest Name</label>
           <input type="text" id="guestName" placeholder="Enter guest name">
-
           <label for="guestPhone">Phone Number</label>
           <input type="tel" id="guestPhone" placeholder="Enter phone number">
-
           <label for="checkIn">Check-in Date</label>
           <input type="date" id="checkIn">
-
           <label for="checkOut">Check-out Date</label>
           <input type="date" id="checkOut">
-
           <label for="guestCount">Number of Guests</label>
           <input type="number" id="guestCount" placeholder="Example: 2" min="1" max="10">
-
           <p id="priceInfo">Total amount will appear here.</p>
-
           <button type="submit" id="bookBtn">Confirm Booking</button>
           <button type="button" id="demoBtn">Demo Data</button>
           <button type="button" id="resetBtn">Reset Data</button>
         </form>
-
         <p id="message"></p>
       </section>
 
-      <!-- Summary -->
+      <section class="card">
+        <h2>Guest Reviews ⭐</h2>
+        <div id="reviewsArea"></div>
+        <h3>Add Your Review</h3>
+        <input type="text" id="reviewName" placeholder="Your name">
+        <select id="reviewHotel">
+          <option>Hotel Green Park</option><option>Sea View Hotel</option>
+          <option>Mountain Stay</option><option>City Comfort Inn</option>
+          <option>Royal Orchid Suites</option><option>Lake View Hotel</option>
+          <option>Backwater Resort</option>
+        </select>
+        <select id="reviewRating">
+          <option value="5">⭐⭐⭐⭐⭐ 5</option><option value="4">⭐⭐⭐⭐ 4</option>
+          <option value="3">⭐⭐⭐ 3</option><option value="2">⭐⭐ 2</option>
+          <option value="1">⭐ 1</option>
+        </select>
+        <input type="text" id="reviewText" placeholder="Write your review">
+        <button type="button" id="reviewBtn">Add Review</button>
+        <p id="reviewMessage"></p>
+      </section>
+
       <section class="card">
         <h2>Summary</h2>
         <div class="summary-grid">
-          <div class="summary-card">
-            <h3 id="totalBookings">0</h3>
-            <p>Total Bookings</p>
-          </div>
-          <div class="summary-card">
-            <h3 id="totalAmount">Rs. 0</h3>
-            <p>Total Amount</p>
-          </div>
-          <div class="summary-card">
-            <h3 id="totalNights">0</h3>
-            <p>Total Nights Booked</p>
-          </div>
+          <div class="summary-card"><h3 id="totalBookings">0</h3><p>Total Bookings</p></div>
+          <div class="summary-card"><h3 id="totalAmount">Rs. 0</h3><p>Total Amount</p></div>
+          <div class="summary-card"><h3 id="totalNights">0</h3><p>Total Nights Booked</p></div>
         </div>
       </section>
 
-      <!-- My bookings -->
       <section class="card">
         <h2>My Bookings</h2>
-
         <input type="text" id="bookingSearch" placeholder="🔍 Search guest name or hotel name">
-
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>Guest</th>
-                <th>Hotel</th>
-                <th>Room Type</th>
-                <th>Check-in</th>
-                <th>Check-out</th>
-                <th>Guests</th>
-                <th>Nights</th>
-                <th>Total Amount</th>
-                <th>Action</th>
-              </tr>
-            </thead>
+            <thead><tr>
+              <th>Guest</th><th>Hotel</th><th>Room Type</th><th>Check-in</th>
+              <th>Check-out</th><th>Guests</th><th>Nights</th>
+              <th>Total Amount</th><th>Payment</th><th>Action</th>
+            </tr></thead>
             <tbody id="bookingTableBody"></tbody>
           </table>
         </div>
       </section>
-
     </main>
-
-    <footer>
-      <p>NITHISH P | 25BCS037 | II BCS.CS 'A' | KG College of Arts and Science</p>
-    </footer>
+    <footer><p>StayNest - Hotel Booking Interface | Book rooms easily, anywhere</p></footer>
   </div>
 
-  <!-- Success popup -->
-  <div id="popup" class="popup hidden">
-    <div class="popup-card">
-      <h2>✅ Booking Confirmed!</h2>
-      <p id="popupText"></p>
-      <button type="button" id="popupCloseBtn">OK</button>
+  <div id="gallery" class="popup hidden">
+    <div class="popup-card gallery-card">
+      <img id="galleryImg" src="" alt="Hotel photo">
+      <h3 id="galleryTitle"></h3><p id="galleryInfo"></p>
+      <button type="button" id="galleryCloseBtn">Close</button>
     </div>
   </div>
 
+  <div id="paymentPage" class="popup hidden">
+    <div class="popup-card payment-card">
+      <h2>💳 Payment</h2><p id="paymentSummary"></p>
+      <label><input type="radio" name="payMethod" value="UPI" checked> UPI</label>
+      <label><input type="radio" name="payMethod" value="Card"> Debit / Credit Card</label>
+      <label><input type="radio" name="payMethod" value="Cash"> Pay at Hotel</label>
+      <div id="upiBox">
+        <label for="upiId">UPI ID</label>
+        <input type="text" id="upiId" placeholder="Example: name@okhdfc">
+      </div>
+      <div id="cardBox" class="hidden">
+        <label for="cardNumber">Card Number</label>
+        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+        <label for="cardExpiry">Expiry (MM/YY)</label>
+        <input type="text" id="cardExpiry" placeholder="12/28" maxlength="5">
+        <label for="cardCvv">CVV</label>
+        <input type="password" id="cardCvv" placeholder="123" maxlength="3">
+      </div>
+      <p id="paymentMessage"></p>
+      <button type="button" id="payBtn">Pay Now</button>
+      <button type="button" id="payCancelBtn">Cancel</button>
+    </div>
+  </div>
+
+  <div id="popup" class="popup hidden">
+    <div class="popup-card">
+      <h2>✅ Booking Confirmed!</h2><p id="popupText"></p>
+      <button type="button" id="popupCloseBtn">OK</button>
+    </div>
+  </div>
   <script src="script.js"></script>
 </body>
 </html>
