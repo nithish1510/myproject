@@ -137,9 +137,9 @@ function loadReviews() {
     return JSON.parse(saved);
   }
   return [
-    { name: "Kavitha", hotel: "Sea View Hotel", rating: 5, text: "Super sea view, clean rooms, good breakfast!" },
-    { name: "Rahul", hotel: "Mountain Stay", rating: 5, text: "Best stay in Ooty, very peaceful." },
-    { name: "Divya", hotel: "Backwater Resort", rating: 4, text: "Nice resort, pool was excellent." }
+    { name: "sathish", hotel: "Sea View Hotel", rating: 5, text: "Super sea view, clean rooms, good breakfast!" },
+    { name: "sunitha", hotel: "Mountain Stay", rating: 5, text: "Best stay in Ooty, very peaceful." },
+    { name: "hari", hotel: "Backwater Resort", rating: 4, text: "Nice resort, pool was excellent." }
   ];
 }
 
